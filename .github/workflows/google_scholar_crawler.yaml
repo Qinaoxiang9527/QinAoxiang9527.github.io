@@ -1,0 +1,47 @@
+name: Update Google Scholar citations
+
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC 08:17 = 16:17 in China; off the top of the hour to reduce queueing.
+    - cron: '17 8 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/google_scholar_crawler.yaml'
+      - 'google_scholar_crawler/**'
+      - '_data/scholar.json'
+      - '_pages/about.md'
+      - 'assets/js/scholar-stats.js'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: google-scholar-citations
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: google_scholar_crawler/requirements.txt
+      - name: Install the public-page parser
+        run: python -m pip install -r google_scholar_crawler/requirements.txt
+      - name: Test collection, display and isolated data publishing
+        run: |
+          python -B -m unittest discover -s google_scholar_crawler -v
+          node --test google_scholar_crawler/test_frontend.cjs
+      - name: Read and validate the public Scholar profile
+        timeout-minutes: 3
+        run: python -B google_scholar_crawler/main.py --output "$RUNNER_TEMP/gs_data.json"
+      - name: Publish the successful snapshot to the data branch
+        run: bash google_scholar_crawler/publish.sh "$RUNNER_TEMP/gs_data.json"

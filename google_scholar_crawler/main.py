@@ -1,23 +1,22 @@
-from scholarly import scholarly
-import jsonpickle
+"""Refresh the public citation snapshot without touching the website source."""
+
+import argparse
 import json
-from datetime import datetime
-import os
+from pathlib import Path
 
-author: dict = scholarly.search_author_id(os.environ['GOOGLE_SCHOLAR_ID'])
-scholarly.fill(author, sections=['basics', 'indices', 'counts', 'publications'])
-name = author['name']
-author['updated'] = str(datetime.now())
-author['publications'] = {v['author_pub_id']:v for v in author['publications']}
-print(json.dumps(author, indent=2))
-os.makedirs('results', exist_ok=True)
-with open(f'results/gs_data.json', 'w') as outfile:
-    json.dump(author, outfile, ensure_ascii=False)
+from collector import refresh
 
-shieldio_data = {
-  "schemaVersion": 1,
-  "label": "citations",
-  "message": f"{author['citedby']}",
-}
-with open(f'results/gs_data_shieldsio.json', 'w') as outfile:
-    json.dump(shieldio_data, outfile, ensure_ascii=False)
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=Path("results/gs_data.json"))
+    args = parser.parse_args()
+    config_path = Path(__file__).resolve().parents[1] / "_data/scholar.json"
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    snapshot = refresh(config["profile_id"], args.output)
+    print(f"Saved {len(snapshot['publications'])} publications; "
+          f"total citations: {snapshot['citedby']}; updated: {snapshot['updated']}")
+
+
+if __name__ == "__main__":
+    main()

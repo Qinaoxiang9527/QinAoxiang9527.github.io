@@ -40,51 +40,106 @@
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
 
+.scholar-summary {
+    color: #526579;
+    line-height: 1.6;
+
+    strong { color: #333; }
+}
+
+.paper-citations {
+    display: inline-block;
+    padding: 0.3em 0.65em;
+    border: 1px solid #dce3eb;
+    border-radius: 4px;
+    color: #394e63;
+    background: #f5f8fb;
+    font-size: 0.8em;
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
 .paper-box {
     display: flex;
-    justify-content: left;
     align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-bottom: 1px #efefef solid;
-    padding: 2em 0 2em 0;
-    
+    flex-direction: column;
+    gap: 1.25em;
+    border-bottom: 1px solid #efefef;
+    padding: 1.5em 0;
 
-    .paper-box-image{
-        justify-content: center;
+    .paper-box-image {
         display: flex;
+        flex-direction: column;
+        gap: 0.6em;
         width: 100%;
-        order: 2;
+        max-width: 440px;
+
+        > a {
+            display: block;
+            padding: 0.5em;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            background: #fff;
+
+            &:focus-visible {
+                outline: 2px solid #00369f;
+                outline-offset: 3px;
+            }
+        }
+
         img {
-            max-width: 400px;
-            box-shadow: 3px 3px 6px #888;
-            object-fit: cover;
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            box-shadow: none;
+            object-fit: contain;
         }
     }
-    
-    .paper-box-text{
-        max-width: 100%;
-        order: 1;
-    }
-    
-    @include breakpoint($medium) {
-        .paper-box-image{
-            justify-content: left;
-            min-width: 200px;
-            max-width: 40%;
-            order: 1;
-        }
-        
-        .paper-box-text{
-            justify-content: left;
-            padding-left: 2em;
-            max-width: 60%;
-            order: 2;
+
+    .paper-box-text {
+        flex: 1;
+        min-width: 0;
+        width: 100%;
+
+        h3 {
+            margin: 0 0 0.6em;
+            font-size: 1em;
+            line-height: 1.4;
         }
 
+        p {
+            margin-bottom: 0.6em;
+        }
+
+        > :last-child {
+            margin-bottom: 0;
+        }
     }
 
+    .badge {
+        position: static;
+        align-self: flex-start;
+        margin: 0;
+        padding: 0.25em 0.7em;
+        border-radius: 3px;
+        font-size: 0.75em;
+        font-weight: bold;
+    }
 
+    .badge--review {
+        background-color: #526579;
+    }
+
+    @include breakpoint(768px) {
+        flex-direction: row;
+        gap: 1.75em;
+
+        .paper-box-image {
+            flex: 0 0 36%;
+            max-width: 420px;
+        }
+    }
 }
 
 $scroll_offset : 2em;

@@ -26,19 +26,66 @@ Feel free to reach out via [email](mailto:qinaoxiang9527@gmail.com) or connect w
 
 # 📝 Publications and Manuscripts
 
-- **[Steer on Rubrics: Auditable Steering of Schwartz Values in Language Models](https://aclanthology.org/2026.emnlp-main.2147/)**<br>
-  Zichen Xu, Geng Zhao, **Aoxiang Qin**, Li Zhou, and Benyou Wang.<br>
-  *Accepted to EMNLP 2026.*<br>
-  <a class="btn btn--info btn--small" href="https://aclanthology.org/2026.emnlp-main.2147/">Paper (ACL Anthology)</a>
+<p class="scholar-summary">
+  <a href="{{ site.author.googlescholar }}">Google Scholar</a> · Total citations: <strong data-scholar-total>—</strong><br>
+  <small>Last synced: <time data-scholar-updated>—</time> · Updated daily; “—” means no synced citation data for that paper.</small>
+</p>
 
-- **[Mamba with Hierarchical Memory: Solving Representation Bottleneck in Long Sequence Modeling](https://arxiv.org/abs/2608.02347)**<br>
-  Qinwen Wang, Jieping Luo, **Aoxiang Qin**, Ruoyu Zhao, Jianxiong Tang, Wei Zhang, Zhichao Lu, and Luziwei Leng.<br>
-  *Under review at TMLR.* Qinwen Wang, Jieping Luo, and Aoxiang Qin contributed equally.<br>
-  <a class="btn btn--info btn--small" href="https://arxiv.org/abs/2608.02347">arXiv:2608.02347</a>
+<div class="paper-box" role="article" aria-labelledby="paper-steer-on-rubrics">
+  <div class="paper-box-image">
+    <span class="badge">EMNLP 2026</span>
+    <a href="{{ '/images/publications/steer-on-rubrics.png' | relative_url }}" aria-label="View full-size ValueAuditor workflow">
+      <img src="{{ '/images/publications/steer-on-rubrics.png' | relative_url }}" alt="ValueAuditor workflow: operationalize values as rubrics, score same-scenario responses, and estimate steering directions." width="1298" height="684" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="paper-box-text" markdown="1">
+<h3 id="paper-steer-on-rubrics"><a href="https://aclanthology.org/2026.emnlp-main.2147/">Steer on Rubrics: Auditable Steering of Schwartz Values in Language Models</a></h3>
 
-- **Is It a Ranking Failure? A Same-Budget Action-Ordering Audit for Verifier-Guided Logical Reasoning**<br>
-  [Qingming Li](https://openreview.net/profile?id=~Qingming_Li2), **[Aoxiang Qin](https://openreview.net/profile?id=~Aoxiang_Qin1)**, and [Benyou Wang](https://openreview.net/profile?id=~Benyou_Wang2).<br>
-  *Under review at ICLR 2027.* Qingming Li and Aoxiang Qin contributed equally.
+Zichen Xu, Geng Zhao, **Aoxiang Qin**, Li Zhou, and Benyou Wang.
+
+*Accepted to EMNLP 2026.*
+
+<a class="btn btn--info btn--small" href="https://aclanthology.org/2026.emnlp-main.2147/">Paper (ACL Anthology)</a>
+<span class="paper-citations" data-scholar-id="CDYED3wAAAAJ:u-x6o8ySG0sC" data-scholar-title="Steer on Rubrics: Auditable Steering of Schwartz Values in Language Models">Citations: —</span>
+  </div>
+</div>
+
+<div class="paper-box" role="article" aria-labelledby="paper-mamba">
+  <div class="paper-box-image">
+    <span class="badge badge--review">TMLR · Under review</span>
+    <a href="{{ '/images/publications/mamba-hierarchical-memory.png' | relative_url }}" aria-label="View full-size hierarchical memory Mamba architecture">
+      <img src="{{ '/images/publications/mamba-hierarchical-memory.png' | relative_url }}" alt="HMM architecture connecting sensory, working, and long-term memory through semantic encoding and retrieval." width="1100" height="520" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="paper-box-text" markdown="1">
+<h3 id="paper-mamba"><a href="https://arxiv.org/abs/2608.02347">Mamba with Hierarchical Memory: Solving Representation Bottleneck in Long Sequence Modeling</a></h3>
+
+Qinwen Wang, Jieping Luo, **Aoxiang Qin**, Ruoyu Zhao, Jianxiong Tang, Wei Zhang, Zhichao Lu, and Luziwei Leng.
+
+*Under review at TMLR.* Qinwen Wang, Jieping Luo, and Aoxiang Qin contributed equally.
+
+<a class="btn btn--info btn--small" href="https://arxiv.org/abs/2608.02347">arXiv:2608.02347</a>
+<span class="paper-citations" data-scholar-id="CDYED3wAAAAJ:u5HHmVD_uO8C" data-scholar-title="Mamba with Hierarchical Memory: Solving Representation Bottleneck in Long Sequence Modeling">Citations: —</span>
+  </div>
+</div>
+
+<div class="paper-box" role="article" aria-labelledby="paper-ranking-audit">
+  <div class="paper-box-image">
+    <span class="badge badge--review">ICLR 2027 · Under review</span>
+    <a href="{{ '/images/publications/ranking-audit.png' | relative_url }}" aria-label="View full-size action-ordering audit workflow">
+      <img src="{{ '/images/publications/ranking-audit.png' | relative_url }}" alt="Runtime inference and separate offline analysis diagnose whether a failure is repairable by reordering actions within the same budget." width="1400" height="537" loading="lazy" decoding="async">
+    </a>
+  </div>
+  <div class="paper-box-text" markdown="1">
+<h3 id="paper-ranking-audit">Is It a Ranking Failure? A Same-Budget Action-Ordering Audit for Verifier-Guided Logical Reasoning</h3>
+
+[Qingming Li](https://openreview.net/profile?id=~Qingming_Li2), **[Aoxiang Qin](https://openreview.net/profile?id=~Aoxiang_Qin1)**, and [Benyou Wang](https://openreview.net/profile?id=~Benyou_Wang2).
+
+*Under review at ICLR 2027.* Qingming Li and Aoxiang Qin contributed equally.
+
+<span class="paper-citations" data-scholar-title="Is It a Ranking Failure? A Same-Budget Action-Ordering Audit for Verifier-Guided Logical Reasoning">Citations: —</span>
+  </div>
+</div>
 
 # 🔬 Research Experience
 
