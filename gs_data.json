@@ -1,12 +1,16 @@
 {
   "schema_version": 1,
   "scholar_id": "CDYED3wAAAAJ",
-  "updated": "2026-11-27T18:12:23+00:00",
+  "updated": "2026-12-05T17:14:24+00:00",
   "citedby": 2,
   "publications": {
     "CDYED3wAAAAJ:u5HHmVD_uO8C": {
       "title": "Mamba with Hierarchical Memory: Solving Representation Bottleneck in Long Sequence Modeling",
       "num_citations": 2
+    },
+    "CDYED3wAAAAJ:d1gkVwhDpl0C": {
+      "title": "Findings of the PlurVA-LLM 2026 Shared Task on Pluralistic Value Alignment Across China, Indonesia, and Sri Lanka",
+      "num_citations": 0
     },
     "CDYED3wAAAAJ:u-x6o8ySG0sC": {
       "title": "Steer on Rubrics: Auditable Steering of Schwartz Values in Language Models",
